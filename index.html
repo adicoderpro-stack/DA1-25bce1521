@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Student Performance Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+
+  <main class="container">
+    <header class="hero">
+      <h1>Smart Student Performance Analyzer</h1>
+      <p>Manage records, track toppers, and view class insights in real time.</p>
+    </header>
+
+    <section class="card form-card">
+      <h2>Add Student</h2>
+      <form id="studentForm">
+        <div class="grid">
+          <label>
+            Reg No
+            <input type="number" id="regNo" required min="1" />
+          </label>
+          <label>
+            Name
+            <input type="text" id="name" required maxlength="50" />
+          </label>
+          <label>
+            Mark 1
+            <input type="number" id="m1" required min="0" max="100" step="0.01" />
+          </label>
+          <label>
+            Mark 2
+            <input type="number" id="m2" required min="0" max="100" step="0.01" />
+          </label>
+          <label>
+            Mark 3
+            <input type="number" id="m3" required min="0" max="100" step="0.01" />
+          </label>
+        </div>
+        <div class="actions">
+          <button type="submit">Add Student</button>
+          <button type="button" class="ghost" id="clearAllBtn">Clear All Data</button>
+        </div>
+      </form>
+      <p id="formMsg" class="msg"></p>
+    </section>
+
+    <section class="card search-card">
+      <h2>Search / Update Student</h2>
+      <div class="search-row">
+        <input type="number" id="searchRegNo" placeholder="Enter Reg No" min="1" />
+        <button id="searchBtn">Search</button>
+      </div>
+      <div id="searchResult"></div>
+    </section>
+
+    <section class="stats-wrap">
+      <article class="card">
+        <h3>Topper(s)</h3>
+        <div id="topperBox" class="mini"></div>
+      </article>
+      <article class="card">
+        <h3>Class Statistics</h3>
+        <div id="statsBox" class="mini"></div>
+      </article>
+      <article class="card">
+        <h3>Grade Distribution</h3>
+        <div id="gradeBox" class="mini"></div>
+      </article>
+    </section>
+
+    <section class="card table-card">
+      <h2>All Students</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Reg No</th>
+              <th>Name</th>
+              <th>M1</th>
+              <th>M2</th>
+              <th>M3</th>
+              <th>Total</th>
+              <th>Average</th>
+              <th>Grade</th>
+            </tr>
+          </thead>
+          <tbody id="studentsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
